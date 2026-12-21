@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "NODE_ENV=production npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/handler.js": { "maxDuration": 90 }
+  },
+  "rewrites": [
+    { "source": "/healthz", "destination": "/api/handler?__pcd_route=/healthz" },
+    { "source": "/api/:path*", "destination": "/api/handler?__pcd_route=/api/:path*" }
+  ]
+}
